@@ -220,11 +220,24 @@
         if (target.closest(interactive)) this.select();
         else if (!matchMedia('(pointer: coarse), (max-width: 720px)').matches) this.tick();   // phones: no sound on plain taps (scrolling), only buttons and links
       };
+      // Touch: a finger landing on a card or link may just be starting a scroll, so wait for the
+      // lift. pointerup only fires for a real tap (a scroll ends in pointercancel), and it still
+      // comes before the click, so the sound starts before a link navigates away.
+      let touch = null;
       document.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         this.lastPointer = performance.now();
+        if (e.pointerType === 'touch') { touch = { x: e.clientX, y: e.clientY }; return; }
         play(e.target);
       }, true);
+      document.addEventListener('pointerup', e => {
+        if (e.pointerType !== 'touch' || !touch) return;
+        const moved = Math.hypot(e.clientX - touch.x, e.clientY - touch.y);
+        touch = null;
+        this.lastPointer = performance.now();
+        if (moved < 10) play(e.target);
+      }, true);
+      document.addEventListener('pointercancel', () => { touch = null; }, true);
       // keyboard activation (Enter / Space) has no pointerdown
       document.addEventListener('click', e => {
         if (performance.now() - (this.lastPointer || -1e9) < 1000) return;

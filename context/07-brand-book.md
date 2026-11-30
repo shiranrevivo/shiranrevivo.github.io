@@ -73,3 +73,4 @@
 - v1.22 (2026-11-30): `.cs-scale`, טבלת type scale קומפקטית במובייל (design-system.html → Other site components)
 - v1.23 (2026-11-30): `.tags` בלי hover ובלי צליל (design-system.html → Lists)
 - v1.24 (2026-11-30): `.cs-scale--devices` (Sola Games), design-system.html → Other site components
+- v1.25 (2026-11-30): צליל במגע רק בהקשה אמיתית על אלמנט לחיץ, לא בגלילה (design-system.html → Motion → Sound)
