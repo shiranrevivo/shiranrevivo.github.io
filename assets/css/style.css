@@ -1762,19 +1762,19 @@ body[data-page="project"] .crt { z-index: 40; }
   .cs-meta > div { grid-template-columns: 7em 1fr; }
 
   /* table → one card per app */
-  .cs-table-wrap:not(:has(.cs-matrix, .cs-tokens)) { border: 0; background: none; }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .cs-table:not(.cs-matrix):not(.cs-tokens), .cs-table:not(.cs-matrix):not(.cs-tokens) tbody, .cs-table:not(.cs-matrix):not(.cs-tokens) tr, .cs-table:not(.cs-matrix):not(.cs-tokens) td, .cs-table:not(.cs-matrix):not(.cs-tokens) tbody th { display: block; width: auto !important; }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) tr { border: 1px solid var(--line-strong); background: var(--bg-2); }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) tr + tr { margin-top: 16px; }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) tbody th { padding: 14px 16px; background: var(--pink); color: var(--on-pink, var(--bg)); font-size: 26px; border: 0; }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) td { padding: 14px 16px; }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) td::before {
+  .cs-table-wrap:not(:has(.cs-matrix, .cs-tokens, .cs-scale)) { border: 0; background: none; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale), .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tbody, .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tr, .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) td, .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tbody th { display: block; width: auto !important; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tr { border: 1px solid var(--line-strong); background: var(--bg-2); }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tr + tr { margin-top: 16px; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tbody th { padding: 14px 16px; background: var(--pink); color: var(--on-pink, var(--bg)); font-size: 26px; border: 0; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) td { padding: 14px 16px; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) td::before {
     content: attr(data-label); display: block; margin-bottom: 6px;
     font-family: var(--f-pixel); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
   }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) tbody tr:last-child > td { border-bottom: 1px solid var(--line); }
-  .cs-table:not(.cs-matrix):not(.cs-tokens) tbody tr > td:last-child { border-bottom: 0 !important; }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tbody tr:last-child > td { border-bottom: 1px solid var(--line); }
+  .cs-table:not(.cs-matrix):not(.cs-tokens):not(.cs-scale) tbody tr > td:last-child { border-bottom: 0 !important; }
 
   /* IA → one left-aligned file tree */
   /* the tree is centred as one block on the page (its lines stay aligned inside it) */
@@ -2864,3 +2864,20 @@ html[data-theme="light"] .cs-media--soft img {
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 html[data-theme="light"] .cs-type__row { color: var(--text); }   /* live font specimens: plum ink on paper (they're text, not images) */
+
+/* type-scale table on phones (.cs-scale, The Hill of Memory): not a card per row (each style became a tall
+   pink card, 7 of them = a very long scroll) but one compact list in one frame: style + size on one line,
+   the font under it. Same tokens as the table, ~3x shorter. */
+@media (max-width: 720px) {
+  .cs-scale thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cs-scale, .cs-scale tbody { display: block; width: 100%; }
+  .cs-scale tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+  }
+  .cs-scale tbody tr:last-child { border-bottom: 0; }
+  .cs-scale tbody th, .cs-scale td { display: block; padding: 0; border: 0; background: none; width: auto !important; }
+  .cs-scale tbody th { grid-column: 1; grid-row: 1; font-size: 16px; }
+  .cs-scale td[data-label="Size"] { grid-column: 2; grid-row: 1; font-family: var(--f-mono); font-size: 22px; line-height: 1; color: var(--pink-ink, var(--pink)); }
+  .cs-scale td[data-label="Font"] { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; font-size: 13px; color: var(--muted); }
+}

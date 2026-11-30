@@ -70,3 +70,4 @@
 - v1.20 (המשך, 2026-11-10): Back to top מרחף (`.icon-btn.to-top`) וכרטיס achievement מוגדל, ב-design-system.html (Other site components).
 
 - v1.21 (2026-11-30): **Light mode**. brand-book.html (Colour → Light mode: יחסים, זוגות ניגודיות, כללים), design-system.html (Other site components: Light mode + Back to top בפוטר), tokens.css (`:root[data-theme="light"]`), אייקונים `sun`/`moon`
+- v1.22 (2026-11-30): `.cs-scale`, טבלת type scale קומפקטית במובייל (design-system.html → Other site components)
