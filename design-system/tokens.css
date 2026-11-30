@@ -68,3 +68,20 @@
   --cursor: auto;
   --cursor-hover: pointer;
 }
+
+/* Light mode (v1.21) — palette colours only; the pink never changes */
+:root[data-theme="light"] {
+  --bg: #F6EFF2;          /* paper */
+  --bg-2: #FFFFFF;
+  --surface: #FFFFFF;
+  --pink: #FF7BF8;        /* unchanged */
+  --pink-ink: #3B1440;    /* pink used as small text at night -> plum by day */
+  --on-pink: #3B1440;     /* text on a pink fill */
+  --pink-soft: #93408F;
+  --pink-dim: #3B1440;    /* button offset shadow */
+  --pink-deep: #FF7BF8;   /* window / card offset shadow */
+  --text: #3B1440;
+  --muted: #93408F;
+  --line-c: #FABBF5;      /* --line-strong flattened on paper */
+  --glow: 0 0 14px rgba(255, 123, 248, .55);
+}

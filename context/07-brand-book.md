@@ -68,3 +68,5 @@
 
 - v1.20 (2026-11-10): **תוספות קטנות**. design-system.html (Other site components): Next project (`a.cs-next`), HUD שעוקב אחרי הסקשן, Skip link, Trophy (אייקון `trophy` חדש, צהוב), Cheat code, 404, Page transition, Contact form. brand-book.html: תבנית סושיאל **06 Share** (1200×630, התצוגה המקדימה של קישור; `export-social.sh share` → `exports/share.png` → עותק ב-`assets/img/og/share.png`) והאייקון `trophy` ברשימה.
 - v1.20 (המשך, 2026-11-10): Back to top מרחף (`.icon-btn.to-top`) וכרטיס achievement מוגדל, ב-design-system.html (Other site components).
+
+- v1.21 (2026-11-30): **Light mode**. brand-book.html (Colour → Light mode: יחסים, זוגות ניגודיות, כללים), design-system.html (Other site components: Light mode + Back to top בפוטר), tokens.css (`:root[data-theme="light"]`), אייקונים `sun`/`moon`

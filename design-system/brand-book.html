@@ -373,7 +373,7 @@
       <h1 class="cover__title">Brand book<span class="cursor-block"></span></h1>
       <div class="cover__meta">
         <span class="label">Shiran Revivo · <b>UX/UI Designer</b></span>
-        <span class="label">Version <b>1.20</b> · 2026-11-10</span>
+        <span class="label">Version <b>1.21</b> · 2026-11-30</span>
         <span class="label">Companion: <b>design-system.html</b></span>
       </div>
       <p class="muted" style="margin:0">השפה של המותג s.design: מי הוא, איך הוא נראה, איך הוא מדבר, ואיך מתרגמים אותו לסושיאל. כל מה שכאן נגזר מהאתר. המפרט הטכני של הרכיבים נמצא ב-<a href="design-system.html">Design System</a>.</p>
@@ -484,6 +484,21 @@
         <div class="pair" style="background:var(--pink); color:var(--bg)"><b>Aa night</b><span>on pink · 9.1:1 · AAA</span></div>
       </div>
       <p class="muted" style="margin-top:12px"><code>--pink-dim</code> ו-<code>--pink-deep</code> הם לצללים ולקישוט בלבד, לא לטקסט (ניגודיות נמוכה מדי).</p>
+
+      <h3 class="h3">Light mode<span>אותו עולם, ביום (v1.21)</span></h3>
+      <div class="ratio">
+        <div style="flex:70; background:#F6EFF2; color:#93408F">PAPER 70%</div>
+        <div style="flex:18; background:var(--pink); color:#3B1440">PINK 18%</div>
+        <div style="flex:9; background:#3B1440; color:#F6EFF2">PLUM 9%</div>
+        <div style="flex:3; background:var(--kraft)"></div>
+      </div>
+      <div class="pairs" style="margin-top:16px">
+        <div class="pair" style="background:#F6EFF2; color:#3B1440"><b>Aa plum</b><span>on paper · 13.6:1 · AAA</span></div>
+        <div class="pair" style="background:#F6EFF2; color:#93408F"><b>Aa muted</b><span>on paper · 5.5:1 · AA</span></div>
+        <div class="pair" style="background:var(--pink); color:#3B1440"><b>Aa plum</b><span>on pink · 6.9:1 · AA</span></div>
+        <div class="pair" style="background:#F6EFF2; color:var(--pink); text-shadow:3px 3px 0 #3B1440"><b>TITLE</b><span style="text-shadow:none; color:#3B1440">pink + plum offset</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px">כפתור שמש/ירח בניווט מחליף ל"יום". <b>רק צבעים מהפלטה:</b> הלילה מתחלף בנייר <code>#F6EFF2</code>, הטקסט ב-<code>#3B1440</code>, ו<b>הוורוד <code>#FF7BF8</code> לא משתנה</b>: מילוי כפתורים, מסגרות וקווים (אותו ורוד באותה עוצמה כמו בלילה), צללי offset של חלונות וכרטיסים. כותרות גדולות ורודות עם צל offset פלאם; כותרות קטנות (כרטיסים) ורודות בלי צל. כל מקום שבלילה היה טקסט ורוד קטן הופך לפלאם. <b>העבודות לא משתנות לעולם:</b> מכשירים לבנים מקבלים צל רך, לוגו או דוגמת פונט לבנים בצבע אחד מוצגים בפלאם (mask, הקובץ לא נגוע), בלי רקע שחור, ופייד רק איפה שהתמונה נחתכת.</p>
     </section>
 
     <!-- ============ 04 TYPE ============ -->
@@ -714,7 +729,7 @@ bash design-system/tools/export-social.sh story    # one</code></pre>
     </section>
   </main>
 
-  <footer class="end"><div class="wrap"><span>s.design brand book v1.20</span><span>Designed with passion ♥</span><a href="design-system.html" style="color:var(--pink)">Design system →</a></div></footer>
+  <footer class="end"><div class="wrap"><span>s.design brand book v1.21</span><span>Designed with passion ♥</span><a href="design-system.html" style="color:var(--pink)">Design system →</a></div></footer>
 
   <!-- social templates (rendered into #social-host-preview as thumbnails, or alone with ?only=<id>) -->
   <div id="social-host">
@@ -818,7 +833,7 @@ bash design-system/tools/export-social.sh story    # one</code></pre>
     (() => {
       // icon gallery from the exported files (same names as PX in main.js)
       const ICONS = ['home', 'grid', 'user', 'doc', 'chat', 'play', 'arrow', 'arrowL', 'up', 'diamond', 'spark', 'heart',
-        'sound', 'mute', 'menu', 'close', 'copy', 'ext', 'download', 'cartridge', 'trophy', 'eye', 'book', 'lotus', 'cloud', 'invaderA', 'invaderB'];
+        'sound', 'mute', 'sun', 'moon', 'menu', 'close', 'copy', 'ext', 'download', 'cartridge', 'trophy', 'eye', 'book', 'lotus', 'cloud', 'invaderA', 'invaderB'];
       const grid = document.getElementById('icoGrid');
       grid.innerHTML = ICONS.map(n => `<div class="ico"><img src="assets/icons/${n}.svg" alt=""><span>${n}</span></div>`).join('');
 

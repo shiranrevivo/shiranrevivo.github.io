@@ -38,6 +38,8 @@
     diamond: ['..#..', '.###.', '#####', '.###.', '..#..'],
     spark: ['...#...', '...#...', '..###..', '#######', '..###..', '...#...', '...#...'],
     sound: ['...#.....', '..##..#..', '####...#.', '####.#.#.', '####.#.#.', '####...#.', '..##..#..', '...#.....'],
+    sun: ['....#....', '.#.....#.', '...###...', '..#####..', '#.#####.#', '..#####..', '...###...', '.#.....#.', '....#....'],
+    moon: ['...####..', '..##.....', '.##......', '.##......', '.##......', '.##.....#', '..##...##', '...#####.'],
     mute: ['...#.....', '..##.....', '####.#..#', '####..##.', '####..##.', '####.#..#', '..##.....', '...#.....'],
     menu: ['#######', '.......', '#######', '.......', '#######'],
     close: ['#.....#', '.#...#.', '..#.#..', '...#...', '..#.#..', '.#...#.', '#.....#'],
@@ -82,6 +84,97 @@
   }
 
   function setIcon(el, name) { el.dataset.px = name; el.innerHTML = pxSVG(PX[name]); }
+
+  /* light / dark (trial): the choice lives on <html data-theme>, set before paint by the inline <head> script */
+  function initTheme() {
+    const btn = $('#themeBtn');
+    const logo = $('.nav__logo-img');
+    const isLight = () => document.documentElement.dataset.theme === 'light';
+    const sync = () => {
+      const light = isLight();
+      if (btn) {
+        btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        setIcon($('.px-ico', btn), light ? 'moon' : 'sun');
+      }
+      if (logo) {
+        logo.src = `assets/img/logo/s-design-logo${light ? '-dark' : ''}.svg`;
+      }
+    };
+    sync();
+    btn?.addEventListener('click', () => {
+      const next = isLight() ? 'dark' : 'light';
+      const apply = () => {
+        if (next === 'light') document.documentElement.dataset.theme = 'light';
+        else delete document.documentElement.dataset.theme;
+        try { localStorage.setItem('px-theme', next); } catch (e) { /* ignore */ }
+        sync();
+        window.dispatchEvent(new Event('px-theme'));
+      };
+      // a stepped dissolve where supported, like the page transitions
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+      else apply();
+    });
+  }
+
+  /* light mode, project pages: the images are NEVER altered (Shiran). Artwork exported for night
+     is shown as is on the paper: white devices get a soft plum shadow, one-colour white logos / type
+     specimens are drawn in plum through their own shape (CSS mask), a pale colour mark gets a thin outline. Night mode removes every class. */
+  function initLightArt() {
+    const main = $('main');
+    if (!main) return;
+    const SMALL = '.cs-type__img, .cs-matrix__logo, .cs-logo__img, .cs-logo__spark, .cs-brandmarks__logo, .cs-brandmarks__mark, img[src*="logo"]';
+    const cache = new Map();
+    const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    const stats = src => {
+      if (cache.has(src)) return cache.get(src);
+      const job = loadImg(src).then(img => {
+        const w = Math.min(200, img.naturalWidth || 200), h = Math.max(1, Math.round(w * (img.naturalHeight || 100) / (img.naturalWidth || 200)));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data;
+        let t = 0, n = 0, L = 0, S = 0, pink = 0;
+        for (let k = 0; k < d.length; k += 4) {
+          if (d[k + 3] < 40) { t++; continue; }
+          n++;
+          const r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          L += (.2126 * r + .7152 * g + .0722 * b) / 255; S += mx ? (mx - mn) / mx : 0;
+          if (Math.abs(r - 255) + Math.abs(g - 123) + Math.abs(b - 248) < 70) pink++;
+        }
+        return { t: t / ((t + n) || 1), L: n ? L / n : 0, S: n ? S / n : 0, pink: n ? pink / n : 0 };
+      }).catch(() => null);
+      cache.set(src, job);
+      return job;
+    };
+    const unInk = img => {
+      if (!img.classList.contains('ink-mask')) return;
+      img.classList.remove('ink-mask');
+      ['webkitMaskImage', 'maskImage', 'objectPosition'].forEach(k => { img.style[k] = ''; });
+    };
+    const apply = () => {
+      const light = document.documentElement.dataset.theme === 'light';
+      $$('img', main).forEach(async img => {
+        img.classList.remove('on-paper', 'is-pale');
+        unInk(img);
+        if (!light) return;
+        const src = img.getAttribute('src');
+        const st = await stats(src);
+        if (!st || document.documentElement.dataset.theme !== 'light') return;
+        if (img.closest('.cs-colors')) { if (st.L > .8 && st.S < .15) img.classList.add('is-pale'); return; }
+        if (!(st.t > .05 && st.L > .6 && st.pink < .01)) return;
+        if (img.matches(SMALL) && st.S < .25) {
+          // a one-colour white specimen / logo: drawn in plum ink through its own shape (the file is untouched)
+          const url = 'url("' + new URL(src, location.href).href + '")';
+          img.style.webkitMaskImage = url; img.style.maskImage = url;
+          img.style.objectPosition = '-99999px 0';
+          img.classList.add('ink-mask');
+        } else {
+          img.classList.add('on-paper');   // white devices / wireframes: exactly as they are, lifted off the paper by a soft shadow
+        }
+      });
+    };
+    apply();
+    window.addEventListener('px-theme', apply);
+  }
 
   /* pixel cursor */
   function initCursor() {
@@ -1897,6 +1990,11 @@
     document.body.appendChild(b);
     renderIcons(b);
     b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+    // footer "Back to top" links (href="#top"): the page has no #top target, so scroll the window ourselves
+    $$('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
     const sync = () => b.classList.toggle('is-on', scrollY > innerHeight);
     addEventListener('scroll', sync, { passive: true });
     sync();
@@ -1995,6 +2093,7 @@
   renderIcons();
   initMarquee();
   initCursor();
+  initTheme();
   Sound.init();
   trackPointer();
   initDotField();
@@ -2008,6 +2107,7 @@
   initPortrait();
   initFacts();
   initProtoTabs();
+  initLightArt();
   initCarousel();
   initIA();
   initNextProject();

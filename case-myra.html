@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>try{if(localStorage.getItem("px-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Myra — Mindfulness App — Shiran Revivo</title>
   <meta name="description" content="Myra, a UX/UI case study by Shiran Revivo: research, persona, information architecture, wireframes, design system and UI for a mindfulness mobile app.">
@@ -21,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400..700&family=Space+Grotesk:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
   <!-- Myra's own type, only for the typography specimens on this page -->
   <link href="https://fonts.googleapis.com/css2?family=Righteous&family=DM+Sans:wght@100;400;500;600;700&family=Inter:wght@100;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=95">
+  <link rel="stylesheet" href="assets/css/style.css?v=99">
 </head>
 <body data-page="project" class="is-case">
 
@@ -41,6 +42,7 @@
         <a href="contact.html" class="nav__link"><span class="px-ico" data-px="chat"></span>Contact<span class="nav__num">05</span></a>
       </nav>
       <div class="nav__actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light mode"><span class="px-ico" data-px="sun"></span></button>
         <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="px-ico" data-px="mute"></span></button>
         <button class="icon-btn nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu"><span class="px-ico" data-px="menu"></span></button>
       </div>
@@ -544,12 +546,12 @@
     <div class="container footer__inner">
       <span>© <span id="year">2026</span> Shiran Revivo</span>
       <span class="footer__made">Designed with passion <span class="px-ico" data-px="heart"></span></span>
-      <a href="#top" onclick="scrollTo({top:0});return false">Back to top <span class="px-ico" data-px="up"></span></a>
+      <a href="#top">Back to top <span class="px-ico" data-px="up"></span></a>
     </div>
   </footer>
 
   <script src="assets/js/data.js?v=62"></script>
-  <script src="assets/js/main.js?v=61"></script>
+  <script src="assets/js/main.js?v=64"></script>
   <script data-goatcounter="https://shiranrevivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

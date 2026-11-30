@@ -130,3 +130,8 @@ window.PROJECTS = [{ id, title, categories: [...], featured }]
 - שורה אחת לפני `</body>` בכל 18 העמודים: `<script data-goatcounter="https://shiranrevivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`. **עמוד חדש צריך לקבל את אותה שורה.**
 - דשבורד (רק לשירן): https://shiranrevivo.goatcounter.com. בלי עוגיות, ולכן בלי באנר הסכמה. לא סופר `file://` ו-localhost, כך שעבודה מקומית לא נספרת.
 - כדי שהביקורים של שירן באתר החי לא ייספרו: לפתוח פעם אחת בכל דפדפן `https://shiranrevivo.github.io/#toggle-goatcounter` (נשמר ב-localStorage).
+
+## Light mode (2026-11-30)
+- main.js: `initTheme` (כפתור + לוגו), `initLightArt` (סיווג תמונות ביום), handler ל-`a[href="#top"]` ב-`initToTop`
+- כל עמוד: סקריפט inline אחרי `<meta charset>` שקורא `px-theme`, וכפתור `#themeBtn` לפני `#soundBtn`. **עמוד חדש צריך את שניהם**
+- `assets/img/logo/s-design-logo-dark.svg` (עותק מ-`brand/final`) ללוגו ביום
