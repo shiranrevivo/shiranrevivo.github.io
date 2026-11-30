@@ -207,7 +207,7 @@
       // a soft retro tick on every click; interactive elements get a gentle two-note "select"
       // Played on pointerdown in the capture phase: it fires before a link navigates away (a click
       // sound on "click" gets cut off by the page unload) and before any handler can stopPropagation.
-      const interactive = 'a, button, label, input, textarea, select, summary, [role="button"], .card, .chip, .tags li';
+      const interactive = 'a, button, label, input, textarea, select, summary, [role="button"], .card, .chip';
       const play = target => {
         if (!(target instanceof Element)) return;
         if (target.closest('#soundBtn')) return;

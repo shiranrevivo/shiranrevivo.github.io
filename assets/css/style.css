@@ -766,9 +766,8 @@ mark {
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--pink-soft);
-  transition: background .15s steps(2), color .15s steps(2);
 }
-.tags li:hover { background: var(--pink); color: var(--on-pink, var(--bg)); }
+/* tags are information, not buttons: no hover fill and no click sound (full pink = clickable only) */
 
 @media (max-width: 900px) {
   .about__grid { grid-template-columns: 1fr; }
