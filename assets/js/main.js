@@ -640,7 +640,7 @@
         });
         if (hudLevel) {
           const i = sections.indexOf(e.target);
-          hudLevel.innerHTML = `LVL <b>${pad(i + 1)}</b> — ${e.target.dataset.section}`;
+          hudLevel.innerHTML = `LVL <b>${pad(i + 1)}</b> - ${e.target.dataset.section}`;
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -1705,7 +1705,7 @@
       const status = $('#formStatus');
       const mailto = () => {
         const subject = `Hello from ${d.get('name')}`;
-        const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
+        const body = `${d.get('message')}\n\n- ${d.get('name')} (${d.get('email')})`;
         location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       };
       if (!/^https:\/\//.test(CONFIG.formEndpoint)) {      // no endpoint yet: the visitor's own mail app
@@ -1748,7 +1748,7 @@
     }
     if (p.page) { location.replace(p.page); return; }    // a case study lives on its own page
 
-    document.title = `${p.title} — Shiran Revivo`;
+    document.title = `${p.title} - Shiran Revivo`;
     const cat = window.CATEGORIES[p.categories[0]] || 'Work';
     $('#projectEyebrow').lastChild.textContent = `02 / ${cat}`;
     // page heading = the product name + 'type · type' sub-title (like the case studies); the card keeps the long title
@@ -1792,7 +1792,7 @@
     const list = [].concat(p.embed || []).filter(e => /^https:\/\//.test(e.src));
     const frame = (e, attrs = '') => `
         <div class="project__frame${e.screen ? ' project__frame--screen' : ''}${e.mobileRatio ? ' project__frame--m' : ''}" style="--ratio:${esc(e.ratio || '16 / 9')}${e.mobileRatio ? `;--ratio-m:${esc(e.mobileRatio)}` : ''}"${attrs}>
-          <iframe ${attrs && !attrs.includes('data-first') ? 'data-src' : 'src'}="${esc(e.src)}" title="${esc(p.title)}${e.tab ? ` — ${esc(e.tab)}` : ''}" loading="lazy" allowfullscreen
+          <iframe ${attrs && !attrs.includes('data-first') ? 'data-src' : 'src'}="${esc(e.src)}" title="${esc(p.title)}${e.tab ? ` - ${esc(e.tab)}` : ''}" loading="lazy" allowfullscreen
             sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
         </div>`;
     const bar = label => `<div class="window__bar"><span>${esc(label)}</span><span class="window__btns" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
@@ -1986,7 +1986,7 @@
       secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) i = k; });
       if (i === cur) return;
       cur = i;
-      out.innerHTML = i < 0 ? base : `LVL <b>${pad(i + 1)}</b> — ${esc(name(secs[i]))}`;
+      out.innerHTML = i < 0 ? base : `LVL <b>${pad(i + 1)}</b> - ${esc(name(secs[i]))}`;
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
     update();
@@ -2062,7 +2062,7 @@
       Sound.fanfare();
       const out = $('.hud span');
       const was = out && out.innerHTML;
-      if (out) out.innerHTML = 'Cheat code <b>accepted</b> — +30 lives';
+      if (out) out.innerHTML = 'Cheat code <b>accepted</b> - +30 lives';
       const box = document.createElement('div');
       box.className = 'confetti';
       box.setAttribute('aria-hidden', 'true');

@@ -45,7 +45,7 @@
 - כשמוסיפים רכיב לאתר: להוסיף אותו גם ל-`design-system.html` (מקטע Components) ול-`02-design-system.md`.
 
 ## עיקרי המותג (לסושיאל ולכל דבר חדש)
-- **מהות:** Retro pixel UI עם לב עכשווי. ערכים: Playful · Pixel-precise · Analog heart. כותרת ה-hero (v1.18): *UX/UI / Designer* עם eyebrow *Hi, I'm Shiran* (החליפה את הטאגליין Pixeling joy into products). תת-כותרת ה-hero (2026-11-10): *I design apps and websites for the person on the other side of the screen…*; טקסט About: ההשוואה בין פריים בסרט למסך (הצופה = המשתמש). קול הקופי: רגוע, בוגר, בלי משחקי מילים וקלישאות (delightful, complex problems, last pixel).
+- **מהות:** Retro pixel UI עם לב עכשווי. ערכים: Playful · Pixel-precise · Analog heart. כותרת ה-hero (v1.18): *UX/UI / Designer* עם eyebrow *Hi, I'm Shiran* (החליפה את הטאגליין Pixeling joy into products). תת-כותרת ה-hero (2026-11-10): *I design apps and websites for the person on the other side of the screen…*; טקסט About: ההשוואה בין פריים בסרט למסך (הצופה = המשתמש). קול הקופי: רגוע, בוגר, בלי משחקי מילים וקלישאות (delightful, complex problems, last pixel). **מקף תמיד קצר** (`-`, עם רווחים), אף פעם לא מקף ארוך `—` (v1.27).
 - **צבע:** לילה `#0B0408` ~70%, ורוד `#FF7BF8` ~18%, טקסט `#F7C4EE`. צהוב רק לתגמולים; נייר/קראפט/ענבר רק בקולאז'. `--pink-dim`/`--pink-deep` לא לטקסט.
 - **טיפוגרפיה:** Jersey 10 (כותרות, UPPER) · Pixelify Sans (תוויות, UPPER, ריווח) · Space Grotesk (טקסט) · VT323 (טרמינל). עברית בסושיאל: Heebo.
 - **צורה:** מסגרות 2px, פינות ישרות, צל אטום offset בוורוד כהה, glow רק על כותרות. תנועה ב-`steps()`.
@@ -74,4 +74,5 @@
 - v1.23 (2026-11-30): `.tags` בלי hover ובלי צליל (design-system.html → Lists)
 - v1.24 (2026-11-30): `.cs-scale--devices` (Sola Games), design-system.html → Other site components
 - v1.25 (2026-11-30): צליל במגע רק בהקשה אמיתית על אלמנט לחיץ, לא בגלילה (design-system.html → Motion → Sound)
+- v1.27 (2026-11-30): **בלי מקף ארוך**: כל `—` באתר ובתנ"ך הוחלף ב-`-`; כלל בטבלת הקול (brand-book.html → Voice)
 - v1.26 (2026-11-30): צליל במגע גם על רקע, אבל רק בהקשה אמיתית; שקט גם בנגיעה שעוצרת דף מחליק ובגלילה של פסים לצד
