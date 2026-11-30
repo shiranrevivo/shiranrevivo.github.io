@@ -2880,3 +2880,14 @@ html[data-theme="light"] .cs-type__row { color: var(--text); }   /* live font sp
   .cs-scale td[data-label="Size"] { grid-column: 2; grid-row: 1; font-family: var(--f-mono); font-size: 22px; line-height: 1; color: var(--pink-ink, var(--pink)); }
   .cs-scale td[data-label="Font"] { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; font-size: 13px; color: var(--muted); }
 }
+/* .cs-scale--devices (Sola Games: Style / Desktop / Tablet / Mobile): the same compact list, the style name
+   on its own line and the three device values side by side under it, each with its small label */
+@media (max-width: 720px) {
+  .cs-scale--devices tr { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; row-gap: 8px; align-items: start; }
+  .cs-scale--devices tbody th { grid-column: 1 / -1; }
+  .cs-scale--devices td { grid-row: 2; font-size: 13px; line-height: 1.35; color: var(--text); }
+  .cs-scale--devices td::before {
+    content: attr(data-label); display: block; margin-bottom: 3px;
+    font-family: var(--f-pixel); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+}
