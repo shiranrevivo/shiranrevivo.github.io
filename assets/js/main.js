@@ -218,24 +218,41 @@
         if (now - this.last < 60) return;   // label → input fires twice
         this.last = now;
         if (target.closest(interactive)) this.select();
-        else if (!matchMedia('(pointer: coarse), (max-width: 720px)').matches) this.tick();   // phones: no sound on plain taps (scrolling), only buttons and links
+        else this.tick();
       };
-      // Touch: a finger landing on a card or link may just be starting a scroll, so wait for the
-      // lift. pointerup only fires for a real tap (a scroll ends in pointercancel), and it still
-      // comes before the click, so the sound starts before a link navigates away.
-      let touch = null;
+      // Touch: only a real tap makes a sound, never scrolling. A finger landing on the page may
+      // be starting a scroll, so wait for the lift (a scroll ends in pointercancel, not pointerup;
+      // pointerup still comes before the click, so the sound starts before a link navigates away).
+      // A tap is silent when the finger moved, was held, or the page (or a sideways strip) was
+      // scrolling: touching a page that is still gliding after a flick only stops it.
+      let touch = null, lastScroll = -1e9;
+      document.addEventListener('scroll', () => { lastScroll = performance.now(); }, { capture: true, passive: true });
+      // where the page and every box around the finger are scrolled to (the scroll event can
+      // arrive a frame late, so the lift compares positions too)
+      const scrollSig = el => {
+        let s = scrollX * 7 + scrollY;
+        for (; el instanceof Element; el = el.parentElement) s += el.scrollLeft * 7 + el.scrollTop;
+        return s;
+      };
       document.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
-        this.lastPointer = performance.now();
-        if (e.pointerType === 'touch') { touch = { x: e.clientX, y: e.clientY }; return; }
+        const now = performance.now();
+        this.lastPointer = now;
+        if (e.pointerType === 'touch') {
+          touch = { x: e.clientX, y: e.clientY, t: now, gliding: now - lastScroll < 200, sig: scrollSig(e.target), el: e.target };
+          return;
+        }
         play(e.target);
       }, true);
       document.addEventListener('pointerup', e => {
         if (e.pointerType !== 'touch' || !touch) return;
+        const now = performance.now();
         const moved = Math.hypot(e.clientX - touch.x, e.clientY - touch.y);
+        const tap = moved < 10 && now - touch.t < 500 && !touch.gliding && lastScroll < touch.t
+          && Math.abs(scrollSig(touch.el) - touch.sig) < 2;
         touch = null;
-        this.lastPointer = performance.now();
-        if (moved < 10) play(e.target);
+        this.lastPointer = now;
+        if (tap) play(e.target);
       }, true);
       document.addEventListener('pointercancel', () => { touch = null; }, true);
       // keyboard activation (Enter / Space) has no pointerdown

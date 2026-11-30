@@ -117,7 +117,7 @@
 
   <main>
     <section class="container ds-cover">
-      <p class="eyebrow ltr"><span class="px-ico" data-px="play"></span>s.design · v1.25 · 2026-11-30</p>
+      <p class="eyebrow ltr"><span class="px-ico" data-px="play"></span>s.design · v1.26 · 2026-11-30</p>
       <h1>Design system<span class="cursor-block" aria-hidden="true"></span></h1>
       <p class="ds-p" style="font-size:20px; color:var(--pink-soft)">המפרט של האתר: טוקנים, רכיבים, מצבים ותנועה. כל רכיב בעמוד הזה הוא הרכיב האמיתי מ-<code>style.css</code> ו-<code>main.js</code> (נטען לקריאה בלבד), כך שאין פער בין המסמך לאתר.</p>
       <p class="ds-p ds-muted">מקור האמת לערכים: <code>assets/css/style.css</code> (בלוק <code>:root</code>). העתק עם שמות לכל הצבעים: <code>design-system/tokens.css</code> + <code>tokens.json</code>. הזהות, הקול והסושיאל: <a href="brand-book.html" style="color:var(--pink)">brand-book.html</a>.</p>
@@ -555,7 +555,7 @@ node design-system/tools/build-assets.mjs</pre>
         </tbody>
       </table></div>
       <h3 class="ds-h3">Sound<span>צליל</span></h3>
-      <p class="ds-p">WebAudio מסונתז, עדין מאוד: <code>tick()</code> לקליק כללי, <code>select()</code> לאלמנט אינטראקטיבי, ו-<code>pickup()</code>, <code>fanfare()</code>, <code>reel()</code> לרגעים מיוחדים. דלוק כברירת מחדל, כפתור mute בניווט, נשמר ב-<code>localStorage['px-sound-v2']</code>. <b>מתי מתנגן</b> (v1.25): עכבר ב-<code>pointerdown</code> (capture), כדי שלא ייקטע במעבר עמוד. <b>מגע (טלפון):</b> רק בהרמת האצבע (<code>pointerup</code>) אם היא זזה פחות מ-10px, ורק על אלמנט לחיץ (כפתור, קישור, טאב, כרטיס). גלילה (<code>pointercancel</code>) או גרירה לא משמיעות כלום, ולחיצה על רקע/טקסט בטלפון שקטה.</p>
+      <p class="ds-p">WebAudio מסונתז, עדין מאוד: <code>tick()</code> לקליק כללי, <code>select()</code> לאלמנט אינטראקטיבי, ו-<code>pickup()</code>, <code>fanfare()</code>, <code>reel()</code> לרגעים מיוחדים. דלוק כברירת מחדל, כפתור mute בניווט, נשמר ב-<code>localStorage['px-sound-v2']</code>. <b>מתי מתנגן</b> (v1.25): עכבר ב-<code>pointerdown</code> (capture), כדי שלא ייקטע במעבר עמוד. <b>מגע (טלפון, v1.26):</b> רק בהקשה אמיתית, בהרמת האצבע (<code>pointerup</code>): פחות מ-10px תזוזה, פחות מ-500ms, הדף והפסים הנגללים לצד (טאבים, קרוסלה) לא זזו בזמן הנגיעה (השוואת מיקומי גלילה), ולא היה scroll ב-200ms שלפני הנגיעה (נגיעה שעוצרת דף שעוד מחליק אחרי flick). הקשה על כל דבר נשמעת, גם על רקע (<code>tick</code>); כפתור / קישור / טאב / כרטיס מקבלים <code>select</code>. גלילה, גרירה ולחיצה ארוכה שקטות.</p>
     </section>
 
     <!-- ============ 08 A11Y ============ -->

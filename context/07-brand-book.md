@@ -74,3 +74,4 @@
 - v1.23 (2026-11-30): `.tags` בלי hover ובלי צליל (design-system.html → Lists)
 - v1.24 (2026-11-30): `.cs-scale--devices` (Sola Games), design-system.html → Other site components
 - v1.25 (2026-11-30): צליל במגע רק בהקשה אמיתית על אלמנט לחיץ, לא בגלילה (design-system.html → Motion → Sound)
+- v1.26 (2026-11-30): צליל במגע גם על רקע, אבל רק בהקשה אמיתית; שקט גם בנגיעה שעוצרת דף מחליק ובגלילה של פסים לצד
